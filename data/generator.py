@@ -612,23 +612,24 @@ def npy_fill(case: int):
                 lineas = [l for l in lineas if l.strip()] 
                 n_rows = len(lineas)
                 
-                # -------This may be useful in the future if the txt files are not square, but right now it is not necessary.----------
-                
-                # # 2. Calculate Columns (Angles) based on the first line
-                # # Your format ends with a semicolon, so we split by ';' and remove the last empty element
-                # first_line_parts = lineas[0].strip().split(';')
-                # # Filter out any empty strings resulting from the trailing semicolon
-                # valid_parts_sample = [p for p in first_line_parts if p.strip()]
-                # n_cols = len(valid_parts_sample)
-                
-                # Initialize Matrix with inferred shape
-                matriz = np.zeros((n_rows, n_rows, 2), dtype=np.float32)
+                # Calculate columns (angles) from the first non-empty line
+                first_line_parts = lineas[0].strip().split(';')
+                valid_parts_sample = [p for p in first_line_parts if p.strip()]
+                n_cols = len(valid_parts_sample)
+
+                # Initialize matrix with inferred (n_rows, n_cols, 2) shape
+                matriz = np.zeros((n_rows, n_cols, 2), dtype=np.float32)
 
                 # Fill Matrix
                 for i, linea in enumerate(lineas):
                     partes = linea.strip().split(';')
                     # Get only valid data blocks
                     valid_parts = [p for p in partes if p.strip()]
+                    if len(valid_parts) != n_cols:
+                        raise ValueError(
+                            f"Inconsistent column count in {filename} at row {i}: "
+                            f"expected {n_cols}, got {len(valid_parts)}."
+                        )
                     
                     for j, element in enumerate(valid_parts):
                         nums = element.strip().split()
@@ -637,9 +638,6 @@ def npy_fill(case: int):
                         matriz[i, j, 1] = float(nums[-1])
 
                 # Save the file
-                # print("El npy guarda esta matriz", matriz)
-                # print("La matriz tiene forma", matriz.shape)
-                # print("Guardando en", npy_path)
                 np.save(npy_path, matriz)
                 converted_count += 1
                 
@@ -745,8 +743,6 @@ def generate_labeled_dataset(
             continue
 
         df = pd.read_csv(csv_path, sep=';')
-        df['phi'] = df['phi'] % 360.0 # This line must be removed, correct intervals in coordinate generation for dataset
-        df['theta'] = df['theta'].clip(0, 180) # When the coordinates are generated correctly, this line will not be necessary.
 
         # Filter by Angles
         if theta_lims:
@@ -854,7 +850,7 @@ def generate_labeled_dataset(
                 SNR_Value = "Clean"
             # Add to Manifest
             manifest_rows.append({
-                "file_path": GENERATE_FOLDER / "labeled_dataset/data/" / os.path.basename(final_path),
+                "file_path": Path("CNN", "labeled_dataset", "data", os.path.basename(final_path)).as_posix(),
                 "label_idx": class_to_idx[geometry],
                 "label_name": geometry,
                 "theta": row['theta'],
