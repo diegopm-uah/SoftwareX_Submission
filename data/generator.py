@@ -14,7 +14,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import shutil
 
-GENERATE_FOLDER = Path(__file__).resolve().parent
+GENERATE_FOLDER = Path(__file__).resolve().parent.parent
 
 seed = 53
 # seed = datetime.now().microsecond
@@ -753,7 +753,7 @@ def generate_labeled_dataset(
             seed = 53
             # seed = datetime.now().microsecond
             df = df.sample(n=count, replace=False, random_state = seed)
-        elif len(df) <= count and len(df) is not 0:
+        elif len(df) <= count and len(df) != 0:
             # If not, we take all the available samples
             print(f"[WARN] {geometry}: Only {len(df)} samples available after angular filter, requested {count}. Using all available samples.\n")
         elif len(df) == 0:
