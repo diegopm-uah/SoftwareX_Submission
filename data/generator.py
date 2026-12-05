@@ -254,7 +254,7 @@ def cartesian_to_spherical(x, y, z):
         phi += 2 * np.pi  # Ensure phi is in (0, 2pi)
     return theta, phi
             
-def generate_spherical_coordinates_file(n, angle, width, m,  filename, cone_width=None, pov=None, theta_limits=None, phi_limits=None):
+def generate_spherical_coordinates_file(n, angle, width, m,  filename, cone_width=None, pov=None, theta_limits=None, phi_limits=None, seed=None):
     """Generates a text file with n samples of random spherical coordinates and additional variations.
 
     Each sample consists of a random unit direction in spherical coordinates. Additional directions 
@@ -270,8 +270,13 @@ def generate_spherical_coordinates_file(n, angle, width, m,  filename, cone_widt
         cone_width (float): Width of the cone of view when pov is present.
         theta_limits (tuple): Optional (min, max) in degrees for theta.
         phi_limits (tuple): Optional (min, max) in degrees for phi.
+        seed (int, optional): Random seed for reproducible sampling.
     """
-
+    if angle not in ("theta", "phi"):
+        raise ValueError("angle must be 'theta' or 'phi'.")
+    if seed is not None:
+        np.random.seed(seed)
+    
     def pov_angles(pov, cw):
         if pov == 'top':
             return cw * np.random.rand() * np.pi/180, np.random.rand() * 2 *  np.pi
@@ -281,12 +286,15 @@ def generate_spherical_coordinates_file(n, angle, width, m,  filename, cone_widt
             povs = {"front": (90, 0), "left_side": (90, 90), "right_side": (90, 270), "back": (90, 180)}
             general = cw * (np.random.rand() * 2 - 1)
             general_2 = cw * (np.random.rand() * 2 - 1)
-            return (general + povs[pov][0]) * np.pi/180, (general_2 + povs[pov][1]) * np.pi/180
+            return (general + povs[pov][0]) * np.pi/180, ((general_2 + povs[pov][1]) * np.pi/180) % (2 * np.pi)
     
     def sample_bounded_angles(t_lim, p_lim):
         # Samples uniformly between min and max degrees, converts to radians
         t = np.random.uniform(np.radians(t_lim[0]), np.radians(t_lim[1]))
-        p = np.random.uniform(np.radians(p_lim[0]), np.radians(p_lim[1]))
+        p_min, p_max = p_lim[0], p_lim[1]
+        if p_min > p_max:
+            p_max += 360.0
+        p = np.radians(np.random.uniform(p_min, p_max) % 360.0)
         return t, p
 
     width = np.radians(width)  # Convert width from degrees to radians
@@ -304,8 +312,8 @@ def generate_spherical_coordinates_file(n, angle, width, m,  filename, cone_widt
                 v = np.random.rand()
 
                 # 2. Calculate angles
-                theta = 2 * np.pi * u
-                phi = np.arccos(1 - 2 * v)
+                theta = np.arccos(1 - 2 * v)   # polar angle in [0, pi]
+                phi = 2 * np.pi * u            # azimuth in [0, 2*pi)
                 
             ret_values.append((theta,phi))
             
@@ -854,8 +862,8 @@ def generate_labeled_dataset(
                 "snr": SNR_Value,
                 "data_type": data_type,
                 "case": case,
-                "solver": row['solver'],       # e.g., "openRCS"
-                "solver_version": row['solver_version'],   # e.g., "v1.2.2"
+                "solver": row.get("solver", "unknown"),       # e.g., "openRCS"
+                "solver_version": row.get("solver_version", "unknown"),   # e.g., "v1.2.2"
                 "seed": seed,
             })
 
