@@ -1,4 +1,4 @@
-file_path;label_idx;label_name;theta;phi;snr;data_type;case
-C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\1_tank_5.png;0;tank;68.47367144648838;320.6235946559982;15.0;ISAR;0
-C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\2_tank_1.png;0;tank;95.1390246379828;354.8071594313842;15.0;ISAR;0
-C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\3_tank_3.png;0;tank;117.66469641569172;13.931331392043043;15.0;ISAR;0
+file_path;label_idx;label_name;theta;phi;snr;data_type;case;solver;solver_version;seed
+C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\1_tank_1.png;0;tank;40.88299865903316;4.996777068151714;15.0;ISAR;0;OpenRCS;v1.2.2;53
+C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\2_tank_2.png;0;tank;96.53403483570509;10.216955767780224;15.0;ISAR;0;OpenRCS;v1.2.2;53
+C:\Users\Diego\Desktop\SoftwareX_Submission\labeled_dataset\data\3_tank_3.png;0;tank;49.19235093159946;1.988719530985539;15.0;ISAR;0;OpenRCS;v1.2.2;53

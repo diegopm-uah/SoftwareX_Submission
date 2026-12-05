@@ -1,2 +1,0 @@
-2026-12-05 16:26:31,453 - INFO - Arguments for generate.py are: {'mode': 'sim', 'sim_command': 'rcs', 'geometries': ['tank'], 'case': 0, 'num_samples': 1, 'pov': 'front', 'cw': 50.0, 'theta': None, 'phi': None}
-2026-12-05 16:30:33,672 - INFO - Execution completed successfully in 00h 04m 02s
