@@ -1,9 +1,9 @@
 file_path;label_idx;label_name;theta;phi;snr;data_type;case;solver;solver_version;seed
-CNN/labeled_dataset/data/1_tank_1.png;0;tank;40.88299865903316;4.996777068151714;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/2_tank_2.png;0;tank;96.53403483570509;10.216955767780224;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/3_tank_3.png;0;tank;49.19235093159946;1.988719530985539;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/4_tank_4.png;0;tank;115.82971651077465;333.61077326122154;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/5_tank_5.png;0;tank;94.48732405050234;48.87281254901322;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/6_tank_6.png;0;tank;116.43124241247656;30.48739414588014;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/7_tank_7.png;0;tank;44.48807521417644;344.65761218262764;15.0;ISAR;0;OpenRCS;v1.2.2;53
-CNN/labeled_dataset/data/8_tank_8.png;0;tank;74.15222253467736;89.85195598056893;15.0;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/1_tank_1.png;0;tank;40.88299865903316;4.996777068151714;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/2_tank_2.png;0;tank;96.53403483570509;10.216955767780224;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/3_tank_3.png;0;tank;49.19235093159946;1.988719530985539;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/4_tank_4.png;0;tank;115.82971651077465;333.61077326122154;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/5_tank_5.png;0;tank;94.48732405050234;48.87281254901322;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/6_tank_6.png;0;tank;116.43124241247656;30.48739414588014;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/7_tank_7.png;0;tank;44.48807521417644;344.65761218262764;Clean;ISAR;0;OpenRCS;v1.2.2;53
+CNN/labeled_dataset/data/8_tank_9.png;0;tank;135.59605990065486;343.558947553297;Clean;ISAR;0;OpenRCS;v1.2.2;53

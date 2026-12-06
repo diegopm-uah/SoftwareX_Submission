@@ -1,2 +1,0 @@
-2026-12-05 23:00:31,539 - INFO - Arguments for generate.py are: {'mode': 'label', 'geometries': ['tank'], 'num_samples': [8], 'case': 0, 'data': 'ISAR', 'SNR': 15.0, 'pov': None, 'cw': None, 'theta': None, 'phi': None}
-2026-12-05 23:00:31,624 - INFO - Execution completed successfully in 00h 00m 00s
